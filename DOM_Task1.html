@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width , initial-scale = 1.0">
+        <title>Event Handling</title>
+        <style>
+            h2{
+                text-align: center;
+            }
+            .btns{
+                background-color: blueviolet;
+                color: aliceblue;
+                border-style: none;
+                height: 40px;
+                width: 100px;
+                padding: 0;
+                margin: 20px;
+                font-size: 20px;
+            }
+            .myForms{
+              width: 300px;
+              margin: 5px auto;
+            }
+            .myForms input,.myForms textarea{
+              margin-bottom: 10px;
+              padding: 10px;
+            }
+
+
+        </style>
+
+    </head>
+    <body>
+        <h2>Event Handling </h2>
+
+     <!-- input field -->
+        <label> Text field :</label>
+        <input type="text" id="userInput" placeholder="Type Anything..."/>
+        <p id="textDisplay"></p>
+
+    <!--Button Event-->
+        <button id="btnText" class="btns">Click Me</button>
+
+    <!--Form -->
+     <form id="forms" class="myForms">
+        <label for="uname">UserName :</label>
+        <input type="text" id="name" placeholder="Enter UserName " required>
+        <br>
+        <br>
+        <label for="pwd">Password : </label>
+        <input type="password" id="pwd" placeholder="Enter Password " required>
+        <br>
+        <br>
+        <button type="submit" class="btns">Login</button>
+     </form>
+
+     <script>
+        //1. Add a button click event
+            const button = document.getElementById("btnText");
+            button.addEventListener("mouseover",function(){
+                alert("Button Mouseover!")
+            })
+        // 2. Show input Text 
+           const text = document.getElementById("userInput");
+           const display = document.getElementById("textDisplay");
+           text.addEventListener("input",myFunction);
+              function myFunction(){
+                display.textContent = "User Input Value : " + text.value;
+              }
+        // 3.Form submit event
+           const form = document.getElementById("forms");
+           form.addEventListener("submit",function(){
+            const uname = document.getElementById("name").value;
+            alert("Login Successfully!.... " + uname);
+           })
+           
+     </script>
+    </body>
+</html>
